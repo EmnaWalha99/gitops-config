@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: myapp
+  namespace: argocd  # la fiche est rangée chez ArgoCD
+spec:
+  project: default
+  source:      # OÙ LIRE
+    repoURL: https://github.com/EmnaWalha99/gitops-config.git
+    targetRevision: main
+    path: manifests/myapp/overlays/dev
+  destination:     # OÙ DÉPLOYER
+    server: https://kubernetes.default.svc   # = ce cluster-ci
+    namespace: myapp
+  syncPolicy:     # COMMENT
+    automated:
+      prune: true    # supprime du cluster ce qui a été supprimé de Git
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true        # crée le namespace myapp s'il n'existe pas
