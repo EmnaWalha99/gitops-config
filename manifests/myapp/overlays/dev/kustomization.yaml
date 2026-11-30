@@ -8,7 +8,7 @@ resources:
 
 images:
   - name: ghcr.io/emnawalha99/myapp
-    newTag: v100
+    newTag: v2
 
 replicas:
   - name: myapp
